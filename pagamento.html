@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Cake's - Pagamento</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+    <style>
+        .payment-section {
+            background: white;
+            border-radius: 20px;
+            padding: 20px 15px;
+            margin: 0 10px 20px;
+            box-shadow: 0 10px 25px rgba(255, 120, 160, 0.1);
+        }
+        .section-title {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .method-card {
+            border: 2px solid var(--input-bg);
+            border-radius: 12px;
+            padding: 16px 12px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .method-card:active {
+            transform: scale(0.98);
+        }
+        .method-card.selected {
+            border-color: var(--text-main);
+            background: #fffafa;
+        }
+        .method-icon {
+            font-size: 1.8rem;
+        }
+        .method-name {
+            flex: 1;
+            font-weight: 600;
+            color: #444;
+        }
+        .radio-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #ccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .method-card.selected .radio-circle {
+            border-color: var(--text-main);
+        }
+        .method-card.selected .radio-circle::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--text-main);
+            border-radius: 50%;
+        }
+
+        /* Nubank specific styling */
+        .nubank-card {
+            background: #8A05BE;
+            border-color: #8A05BE;
+            color: white;
+        }
+        .nubank-card .method-name {
+            color: white;
+        }
+        .nubank-card .radio-circle {
+            border-color: white;
+            background: #a932d8;
+        }
+        .method-card.nubank-card.selected .radio-circle {
+            border-color: white;
+        }
+        .method-card.nubank-card.selected .radio-circle::after {
+            background: white;
+        }
+
+        /* Card form expansion */
+        .card-form {
+            display: none;
+            padding: 15px;
+            background: var(--input-bg);
+            border-radius: 12px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        .card-form.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        .card-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            background: white;
+        }
+        .row-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .summary-box {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+            padding: 15px 0;
+            border-top: 2px dashed var(--input-bg);
+            margin-top: 15px;
+        }
+
+        .final-btn {
+            background: var(--btn-gradient);
+            color: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 18px;
+            border-radius: 15px;
+            text-decoration: none;
+            display: block;
+            margin: 0 20px 30px;
+            box-shadow: 0 6px 20px rgba(255, 143, 163, 0.4);
+            border: none;
+            width: calc(100% - 40px);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .final-btn:active {
+            transform: scale(0.98);
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="app-container dashboard-container" style="background-color: var(--device-bg);">
+        <!-- Header -->
+        <div class="page-header" style="padding-bottom: 15px; position: sticky; top: 0; background: var(--device-bg); z-index: 10; width: 100%; box-shadow: 0 4px 10px rgba(255, 120, 160, 0.05);">
+            <a href="javascript:history.back()" class="back-btn">◀</a>
+            <h2 style="color: var(--text-main); margin-left: 15px; font-size: 1.2rem;">Pagamento</h2>
+        </div>
+
+        <!-- Address summary -->
+        <div class="payment-section" style="padding: 15px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <span style="font-size: 0.8rem; color: #888; font-weight: bold;">ENTREGAR EM:</span>
+                    <p id="addrSummary" style="font-size: 0.9rem; margin-top: 4px; color: var(--text-main); font-weight: 600;">Nenhum endereço definido</p>
+                </div>
+                <a href="meus-enderecos.html" style="color: #ff9fb4; text-decoration: none; font-size: 0.85rem; font-weight: bold;">Alterar</a>
+            </div>
+        </div>
+
+        <div class="payment-section">
+            <h3 class="section-title">💳 Escolha a Forma de Pagamento</h3>
+            
+            <div class="method-card" data-method="pix" onclick="selectMethod(this)">
+                <div class="method-icon">💠</div>
+                <div class="method-name">Pix (Aprovação Imediata)</div>
+                <div class="radio-circle"></div>
+            </div>
+
+            <!-- NUBANK ROXO -->
+            <div class="method-card nubank-card" data-method="nubank" onclick="selectMethod(this)">
+                <div class="method-icon" style="filter: brightness(0) invert(1);">🟣</div>
+                <div class="method-name">Pagamento via Nubank</div>
+                <div class="radio-circle"></div>
+            </div>
+            
+            <div class="method-card" data-method="credit" onclick="selectMethod(this)">
+                <div class="method-icon">💳</div>
+                <div class="method-name">Cartão de Crédito</div>
+                <div class="radio-circle"></div>
+            </div>
+            <!-- Credit Card Form -->
+            <div class="card-form" id="form-credit">
+                <input type="text" class="card-input" placeholder="Número do Cartão">
+                <input type="text" class="card-input" placeholder="Nome no Cartão">
+                <div class="row-grid">
+                    <input type="text" class="card-input" placeholder="Validade (MM/AA)">
+                    <input type="text" class="card-input" placeholder="CVV">
+                </div>
+                <select class="card-input">
+                    <option>1x de R$ 28,00 sem juros</option>
+                    <option>2x de R$ 14,00 sem juros</option>
+                </select>
+            </div>
+
+            <div class="method-card" data-method="debit" onclick="selectMethod(this)">
+                <div class="method-icon">🏧</div>
+                <div class="method-name">Cartão de Débito</div>
+                <div class="radio-circle"></div>
+            </div>
+            <!-- Debit Card Form -->
+            <div class="card-form" id="form-debit">
+                <input type="text" class="card-input" placeholder="Número do Cartão de Débito">
+                <input type="text" class="card-input" placeholder="Nome no Cartão">
+                <div class="row-grid">
+                    <input type="text" class="card-input" placeholder="Validade (MM/AA)">
+                    <input type="text" class="card-input" placeholder="CVV">
+                </div>
+            </div>
+
+            <div class="method-card" data-method="google" onclick="selectMethod(this)">
+                <div class="method-icon">G</div>
+                <div class="method-name">Google Pay</div>
+                <div class="radio-circle"></div>
+            </div>
+
+            <div class="method-card" data-method="cash" onclick="selectMethod(this)">
+                <div class="method-icon">💵</div>
+                <div class="method-name">Dinheiro (Pagamento na Entrega)</div>
+                <div class="radio-circle"></div>
+            </div>
+            <div class="card-form" id="form-cash">
+                <input type="text" class="card-input" placeholder="Troco para quanto? (Ex: 50)">
+            </div>
+
+            <!-- Resumo -->
+            <div class="summary-box">
+                <span>Total a Pagar</span>
+                <span>R$ 28,00</span>
+            </div>
+        </div>
+
+        <button class="final-btn" onclick="finishCheckout()">CONCLUIR PAGAMENTO</button>
+    </div>
+
+    <!-- Scripting for Payment Selection -->
+    <script>
+        // Load default address summary
+        window.onload = () => {
+            const addresses = JSON.parse(localStorage.getItem('user_addresses')) || [];
+            const defaultAddr = addresses.find(a => a.isDefault) || addresses[0];
+            const addrSummary = document.getElementById('addrSummary');
+            
+            if (defaultAddr) {
+                addrSummary.innerText = `${defaultAddr.street}, ${defaultAddr.numb} - ${defaultAddr.neigh}, ${defaultAddr.city}`;
+            } else {
+                addrSummary.innerText = "Nenhum endereço cadastrado!";
+            }
+
+            // Load saved payment info if available
+            const savedPaymentStr = localStorage.getItem('user_payment_info');
+            if (savedPaymentStr) {
+                try {
+                    const savedPayment = JSON.parse(savedPaymentStr);
+                    const el = document.querySelector(`.method-card[data-method="${savedPayment.method}"]`);
+                    if (el) {
+                        selectMethod(el);
+                        // Restore form inputs if any
+                        const form = document.getElementById('form-' + savedPayment.method);
+                        if (form && savedPayment.details) {
+                            const inputs = form.querySelectorAll('input, select');
+                            inputs.forEach((input, index) => {
+                                if (savedPayment.details['field' + index]) {
+                                    input.value = savedPayment.details['field' + index];
+                                }
+                            });
+                        }
+                    }
+                } catch(e) {}
+            }
+        };
+
+        let currentMethod = null;
+
+        function selectMethod(element) {
+            // Remove selection from all
+            document.querySelectorAll('.method-card').forEach(el => el.classList.remove('selected'));
+            document.querySelectorAll('.card-form').forEach(el => el.classList.remove('active'));
+            
+            // Add selection
+            element.classList.add('selected');
+            currentMethod = element.getAttribute('data-method');
+            
+            // Show corresponding form if any
+            const form = document.getElementById('form-' + currentMethod);
+            if(form) {
+                form.classList.add('active');
+            }
+        }
+
+        const btn = document.querySelector('.final-btn');
+        const isManagerMode = new URLSearchParams(window.location.search).get('modo') === 'gerenciar';
+
+        if (isManagerMode) {
+            document.querySelectorAll('.payment-section')[0].style.display = 'none';
+            document.querySelector('.summary-box').style.display = 'none';
+            btn.innerHTML = "SALVAR MÉTODO PADRÃO";
+        }
+
+        function finishCheckout() {
+            if (!currentMethod) {
+                alert("Por favor, selecione uma forma de pagamento para continuar.");
+                return;
+            }
+            
+            // Auto-Save inputs
+            const dataToSave = { method: currentMethod, details: {} };
+            const form = document.getElementById('form-' + currentMethod);
+            if (form) {
+                const inputs = form.querySelectorAll('input, select');
+                inputs.forEach((input, index) => {
+                    dataToSave.details['field' + index] = input.value;
+                });
+            }
+            localStorage.setItem('user_payment_info', JSON.stringify(dataToSave));
+
+            btn.innerHTML = "PROCESSANDO... ⏳";
+            
+            setTimeout(() => {
+                if (isManagerMode) {
+                    alert(`Método ${currentMethod.toUpperCase()} salvo como padrão! ✔️`);
+                    window.location.href = "perfil.html";
+                } else {
+                    if (currentMethod === 'pix') {
+                        window.location.href = "pix.html";
+                    } else {
+                        alert(`Pagamento via ${currentMethod.toUpperCase()} aprovado com sucesso! 🎉 Seu pedido está sendo preparado.`);
+                        window.location.href = "pedidos.html";
+                    }
+                }
+            }, 2000);
+        }
+    </script>
+    <script src="translations.js"></script>
+</body>
+</html>

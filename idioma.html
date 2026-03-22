@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Cake's - Idioma</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+    <div class="app-container dashboard-container" style="background-color: var(--device-bg);">
+        <!-- Header -->
+        <div class="page-header" style="padding-bottom: 10px; position: sticky; top: 0; background: var(--device-bg); z-index: 10; width: 100%; box-shadow: 0 4px 10px rgba(255, 120, 160, 0.05);">
+            <a href="javascript:history.back()" class="back-btn">◀</a>
+            <h2 style="color: var(--text-main); margin-left: 15px; font-size: 1.2rem;" data-i18n="language_title">Idioma</h2>
+        </div>
+
+        <div class="profile-menu" style="padding-top: 20px;">
+            <a href="#" class="menu-item lang-option" data-lang="pt"><span>🇧🇷 Português</span> <i class="check-icon">✓</i></a>
+            <a href="#" class="menu-item lang-option" data-lang="en"><span>🇺🇸 English</span> <i class="check-icon" style="display:none;">✓</i></a>
+            <a href="#" class="menu-item lang-option" data-lang="es"><span>🇪🇸 Español</span> <i class="check-icon" style="display:none;">✓</i></a>
+            <a href="#" class="menu-item lang-option" data-lang="ar"><span>🇸🇦 العربية (Arabic)</span> <i class="check-icon" style="display:none;">✓</i></a>
+            <a href="#" class="menu-item lang-option" data-lang="ru"><span>🇷🇺 Русский (Russian)</span> <i class="check-icon" style="display:none;">✓</i></a>
+            <a href="#" class="menu-item lang-option" data-lang="ja"><span>🇯🇵 日本語 (Japanese)</span> <i class="check-icon" style="display:none;">✓</i></a>
+            <a href="#" class="menu-item lang-option" data-lang="zh"><span>🇨🇳 中文 (Chinese)</span> <i class="check-icon" style="display:none;">✓</i></a>
+            <a href="#" class="menu-item lang-option" data-lang="ko"><span>🇰🇷 한국어 (Korean)</span> <i class="check-icon" style="display:none;">✓</i></a>
+        </div>
+    </div>
+    
+    <script src="translations.js"></script>
+    <script>
+        const langOptions = document.querySelectorAll('.lang-option');
+        const currentLang = localStorage.getItem('app_lang') || 'pt';
+
+        langOptions.forEach(opt => {
+            const check = opt.querySelector('.check-icon');
+            if (opt.getAttribute('data-lang') === currentLang) {
+                check.style.display = 'inline';
+                opt.style.color = '#ff8fa3';
+            } else {
+                check.style.display = 'none';
+                opt.style.color = '#000';
+            }
+
+            opt.addEventListener('click', (e) => {
+                e.preventDefault();
+                const newLang = opt.getAttribute('data-lang');
+                localStorage.setItem('app_lang', newLang);
+                window.location.reload(); // Recarrega para aplicar a tradução!
+            });
+        });
+    </script>
+</body>
+</html>

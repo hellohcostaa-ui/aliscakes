@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Cake's - Meus Endereços</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+    <style>
+        .address-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 0 20px 15px;
+            box-shadow: 0 5px 15px rgba(255, 120, 160, 0.08);
+            position: relative;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        .address-card.default {
+            border-color: #ffb3c6;
+            background: #fffafa;
+        }
+        .address-card h3 {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .address-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed var(--input-bg);
+            padding-top: 12px;
+        }
+        .controls label {
+            font-size: 0.85rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ff4d4d;
+            font-weight: bold;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .add-new-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: white;
+            color: var(--text-main);
+            border: 2px dashed #ffb3c6;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 0 20px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .add-new-btn:active {
+            background: #fffafa;
+            transform: translateY(2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container dashboard-container" style="background-color: var(--device-bg);">
+        <!-- Header -->
+        <div class="page-header" style="padding-bottom: 15px; position: sticky; top: 0; background: var(--device-bg); z-index: 10; width: 100%; box-shadow: 0 4px 10px rgba(255, 120, 160, 0.05);">
+            <a href="configuracoes.html" class="back-btn">◀</a>
+            <h2 style="color: var(--text-main); margin-left: 15px; font-size: 1.2rem;">Meus Endereços</h2>
+        </div>
+
+        <div style="padding-top: 15px;">
+            <a href="endereco.html" class="add-new-btn">
+                ➕ Adicionar Novo Endereço
+            </a>
+            
+            <div id="addressList"></div>
+            
+            <div id="emptyState" style="text-align: center; color: #aeaeb2; padding: 30px; display: none;">
+                <span style="font-size: 3rem;">📍</span>
+                <p style="margin-top: 10px; font-weight: 600;">Nenhum endereço salvo.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripting for Address List Logic -->
+    <script>
+        function loadAddresses() {
+            const listContainer = document.getElementById('addressList');
+            const emptyState = document.getElementById('emptyState');
+            let addresses = JSON.parse(localStorage.getItem('user_addresses')) || [];
+            
+            listContainer.innerHTML = '';
+            
+            if (addresses.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            } else {
+                emptyState.style.display = 'none';
+            }
+            
+            addresses.forEach(addr => {
+                const card = document.createElement('div');
+                card.className = `address-card ${addr.isDefault ? 'default' : ''}`;
+                
+                const addressStr = `${addr.street}, ${addr.numb} ${addr.comp ? '- ' + addr.comp : ''}<br>${addr.neigh} - ${addr.city}/${addr.state}<br>CEP: ${addr.cep}`;
+                const icon = addr.isDefault ? '⭐' : '📍';
+                
+                card.innerHTML = `
+                    <h3>${icon} Endereço ${addr.isDefault ? '(Padrão)' : ''}</h3>
+                    <p>${addressStr}</p>
+                    <div class="controls">
+                        <label>
+                            <input type="radio" name="defaultAddr" value="${addr.id}" ${addr.isDefault ? 'checked' : ''} onchange="setDefault('${addr.id}')">
+                            Definir Padrão
+                        </label>
+                        <button class="delete-btn" onclick="deleteAddress('${addr.id}')">Excluir ✖</button>
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        window.setDefault = function(id) {
+            let addresses = JSON.parse(localStorage.getItem('user_addresses')) || [];
+            addresses = addresses.map(addr => ({
+                ...addr,
+                isDefault: addr.id === id
+            }));
+            localStorage.setItem('user_addresses', JSON.stringify(addresses));
+            loadAddresses();
+        }
+
+        window.deleteAddress = function(id) {
+            if(confirm("Tem certeza que deseja excluir este endereço?")) {
+                let addresses = JSON.parse(localStorage.getItem('user_addresses')) || [];
+                addresses = addresses.filter(addr => addr.id !== id);
+                
+                // if we deleted the default, make the first one default if available
+                if (addresses.length > 0 && !addresses.some(a => a.isDefault)) {
+                    addresses[0].isDefault = true;
+                }
+                
+                localStorage.setItem('user_addresses', JSON.stringify(addresses));
+                loadAddresses();
+            }
+        }
+
+        window.onload = loadAddresses;
+    </script>
+    <script src="translations.js"></script>
+</body>
+</html>

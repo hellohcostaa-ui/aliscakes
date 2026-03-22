@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in - Autorização OAuth</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #f0f2f5; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .oauth-box { 
+            background: white; 
+            width: 100%; 
+            max-width: 400px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08); 
+            padding: 40px 30px; 
+            text-align: center; 
+            box-sizing: border-box; 
+        }
+        h1 { 
+            font-size: 1.5rem; 
+            margin-bottom: 5px; 
+            font-weight: 500; 
+            color: #202124;
+        }
+        p { 
+            color: #5f6368; 
+            font-size: 1rem; 
+            margin-bottom: 30px; 
+        }
+        
+        .account-item { 
+            display: flex; 
+            align-items: center; 
+            padding: 15px 20px; 
+            border-bottom: 1px solid #dadce0; 
+            cursor: pointer; 
+            transition: background 0.2s; 
+            text-align: left; 
+        }
+        .account-item:hover { background: #f8f9fa; }
+        .account-item:last-child { border-bottom: none; }
+        
+        .acc-avatar { 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            background: #1a73e8; 
+            color: white; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-size: 1.2rem; 
+            font-weight: bold; 
+            margin-right: 15px; 
+        }
+        
+        .acc-info { 
+            display: flex; 
+            flex-direction: column; 
+        }
+        .acc-name { 
+            font-weight: 500; 
+            color: #3c4043; 
+            font-size: 0.95rem; 
+            margin-bottom: 2px;
+        }
+        .acc-email { 
+            color: #5f6368; 
+            font-size: 0.85rem; 
+        }
+        
+        /* Modificações Específicas de Provedor */
+        /* Facebook */
+        .fb-box { border-top: 15px solid #1877f2; }
+        .fb-box .acc-avatar { background: #1877f2; }
+        .fb-box h1 { color: #1877f2; font-weight: 700; }
+        
+        /* X (Twitter) */
+        .x-body { background: #000; }
+        .x-box { background: #000; border: 1px solid #333; box-shadow: none; color: white; }
+        .x-box h1 { color: white; font-weight: 700; }
+        .x-box p { color: #888; }
+        .x-box .acc-name { color: white; }
+        .x-box .acc-email { color: #888; }
+        .x-box .account-item { border-bottom-color: #333; }
+        .x-box .account-item:hover { background: #151515; }
+        .x-box .acc-avatar { background: white; color: black; }
+        
+        /* App Branding Container */
+        .app-target {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .app-target img { width: 40px; border-radius: 10px; }
+        .app-target span { font-weight: bold; font-size: 1.1rem; color: #ff8fa3; }
+    </style>
+</head>
+<body id="pageBody">
+    <div class="oauth-box" id="box">
+        
+        <div class="app-target">
+            <span id="targetText">Continuar para:</span><span style="color: #ff8fa3; font-weight: 800; font-size: 1.4rem; white-space: nowrap;">ALI CAKE'S</span>
+        </div>
+        
+        <h1 id="title">Escolha uma conta</h1>
+        <p id="subtitle">para fazer login ou se registrar</p>
+        
+        <div style="border: 1px solid #dadce0; border-radius: 10px; overflow: hidden; margin-top: 20px;" id="accList">
+            <!-- Dynamically populated -->
+        </div>
+        
+        <div style="margin-top: 30px; font-size: 0.8rem; color: #888;">
+            Ao continuar, o <span id="provName">Google</span> compartilhará seu nome, endereço de e-mail e foto de perfil com Ali Cake's.
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const provider = urlParams.get('provider') || 'Google';
+        
+        const accounts = [
+            { name: "Rory Souza", email: "rory.lover@gmail.com", initial: "R", avatar: "" },
+            { name: "Sua Empresa", email: "contato@alicakes.com", initial: "E", avatar: "" },
+            { name: "Convidado Especial", email: "convidado.vip@gmail.com", initial: "C", avatar: "" }
+        ];
+
+        const box = document.getElementById('box');
+        const pageBody = document.getElementById('pageBody');
+        const title = document.getElementById('title');
+        const accList = document.getElementById('accList');
+        const provName = document.getElementById('provName');
+
+        // Layout Adaptative
+        provName.innerText = provider;
+        if (provider === 'Google') {
+            title.innerText = "Fazer login com o Google";
+        } else if (provider === 'Facebook') {
+            title.innerText = "Fazer login no Facebook";
+            box.classList.add('fb-box');
+        } else if (provider === 'X') {
+            title.innerText = "Autorizar App para X?";
+            pageBody.classList.add('x-body');
+            box.classList.add('x-box');
+        }
+
+        // Render List
+        accounts.forEach(acc => {
+            const div = document.createElement('div');
+            div.className = 'account-item';
+            
+            // adapt email provider dynamically
+            let displayEmail = acc.email;
+            if(provider === 'Facebook') displayEmail = displayEmail.replace('@gmail.com', '@hotmail.com');
+            else if(provider === 'X') displayEmail = displayEmail.split('@')[0]; // only show handle
+            
+            div.innerHTML = `
+                <div class="acc-avatar">${acc.initial}</div>
+                <div class="acc-info">
+                    <span class="acc-name">${acc.name}</span>
+                    <span class="acc-email">${provider === 'X' ? '@' + displayEmail : displayEmail}</span>
+                </div>
+            `;
+            
+            div.onclick = () => {
+                // Save specific data
+                localStorage.setItem('user_name', acc.name);
+                localStorage.setItem('user_auth_email', displayEmail);
+                localStorage.setItem('user_tag', 'Conectado via ' + provider);
+                localStorage.setItem('user_avatar', ''); // Reset image logic
+                
+                box.innerHTML = `<h2 style="margin-top: 40px; color: ${provider === 'X' ? 'white' : '#333'}">Autenticando com segurança... ⏳</h2>`;
+                setTimeout(() => {
+                    window.location.href = "home.html";
+                }, 1500);
+            };
+            accList.appendChild(div);
+        });
+        
+        // Add "Outra Conta" option
+        const another = document.createElement('div');
+        another.className = 'account-item';
+        another.innerHTML = `
+            <div class="acc-avatar" style="background: transparent; color: #555; border: 1px solid #ccc;">+</div>
+            <div class="acc-info">
+                <span class="acc-name">Adicionar outra conta</span>
+            </div>
+        `;
+        another.onclick = () => alert("Neste ambiente a criação de nova conta social requer um backend real associado!");
+        accList.appendChild(another);
+    </script>
+</body>
+</html>

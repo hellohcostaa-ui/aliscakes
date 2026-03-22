@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Cake's - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Splash Overlay -->
+        <div id="splashOverlay" class="splash-overlay">
+            <div class="splash-content">
+                <img src="cake.png" alt="Cake" class="splash-cake">
+                <h1 class="logo-title splash-text">ALI CAKE'S</h1>
+            </div>
+        </div>
+        <!-- Header -->
+        <div class="page-header">
+            <a href="index.html" class="back-btn">◀</a>
+        </div>
+        
+        <!-- Graphic -->
+        <div class="hero-graphic-small">
+            <!-- Salve a imagem do cupcake na pasta com o nome 'cupcake.png' -->
+            <img src="cupcake.png" alt="Cupcake Ali Cakes" style="width: 150px; height: auto;">
+        </div>
+
+        <!-- Title -->
+        <div class="title-container">
+            <h1 class="logo-title" style="font-size: 2rem;">ALI CAKE'S</h1>
+            <p class="subtitle-pink" data-i18n="login_title">LOGIN</p>
+        </div>
+
+        <!-- Form -->
+        <form class="form-container" id="loginForm">
+            <div class="alert" id="loginAlert"></div>
+            
+            <div class="input-group">
+                <span class="input-icon">✉️</span>
+                <input type="email" id="email" placeholder="Seu E-mail" data-i18n="email_placeholder" required>
+            </div>
+            
+            <div class="input-group">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="password" placeholder="Sua Senha" data-i18n="password_placeholder" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="margin-top: 10px; width: 60%; max-width: 300px; align-self: center;" data-i18n="btn_enter">ENTRAR</button>
+            <a href="forgot-password.html" class="small-link" style="margin-top: 8px; font-size: 0.85rem; text-decoration: underline;" data-i18n="forgot_password">Esqueceu sua senha?</a>
+            <a href="register.html" class="small-link" style="margin-top: 12px; font-size: 0.95rem; text-decoration: underline; font-weight: bold; color: var(--text-main);" data-i18n="no_account">Não possuí uma conta?</a>
+            
+            <div class="login-options" style="margin-top: 15px;">
+                <input type="checkbox" id="remember">
+                <label for="remember" data-i18n="stay_connected">⭐ permanecer conectado?</label>
+            </div>
+            
+            <div class="divider" data-i18n="other_login_methods">outros métodos de login</div>
+            
+            <div style="display: flex; flex-direction: column; gap: 15px; align-items: center; margin-top: 15px;">
+                <!-- Real Google Account UI Plugin -->
+                <div id="g_id_onload"
+                     data-client_id="COLOQUE_SEU_CLIENT_ID_AQUI.apps.googleusercontent.com"
+                     data-context="signin"
+                     data-ux_mode="popup"
+                     data-callback="handleGoogleLogin"
+                     data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin" 
+                     data-type="standard" 
+                     data-shape="rectangular" 
+                     data-theme="outline" 
+                     data-text="signin_with" 
+                     data-size="large" 
+                     data-logo_alignment="left">
+                </div>
+                
+                <!-- Real Facebook SDK Button -->
+                <button type="button" onclick="facebookLogin()" style="background: #1877f2; color: white; border: none; padding: 10px 20px; border-radius: 4px; font-weight: bold; width: 240px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                    <span style="font-size: 1.2rem; font-weight: bold; margin-bottom: 2px;">f</span> Continuar com Facebook
+                </button>
+            </div>
+        </form>
+
+        <div class="bottom-brand">Ali Cake's®</div>
+    </div>
+    <script src="translations.js"></script>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const alertBox = document.getElementById('loginAlert');
+
+            try {
+                const res = await fetch('http://localhost:3000/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json();
+                
+                alertBox.style.display = 'block';
+                if (!res.ok) {
+                    alertBox.className = 'alert';
+                    alertBox.textContent = data.error || 'Erro ao fazer login';
+                } else {
+                    alertBox.style.display = 'none';
+                    const splash = document.getElementById('splashOverlay');
+                    splash.classList.add('active');
+                    setTimeout(() => {
+                        window.location.href = 'home.html';
+                    }, 2500);
+                }
+            } catch (err) {
+                alertBox.style.display = 'block';
+                alertBox.className = 'alert';
+                alertBox.textContent = 'Erro de conexão. O servidor Node.js está rodando (node server.js)?';
+            }
+        });
+    </script>
+    <!-- Integrações Reais de Autenticação -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/pt_BR/sdk.js"></script>
+
+    <script>
+        // Lógica Real da API Google
+        function handleGoogleLogin(response) {
+            const payload = JSON.parse(atob(response.credential.split('.')[1]));
+            localStorage.setItem('user_name', payload.name);
+            localStorage.setItem('user_avatar', payload.picture);
+            localStorage.setItem('user_email', payload.email);
+            localStorage.setItem('user_tag', 'Conectado via Google');
+            
+            const submitBtn = document.querySelector('.btn-primary');
+            submitBtn.innerHTML = "Autenticado! ✔️";
+            submitBtn.style.background = "#4CAF50";
+            setTimeout(() => { window.location.href = "home.html"; }, 1000);
+        }
+
+        // Lógica Real da API Facebook
+        window.fbAsyncInit = function() {
+            FB.init({
+              appId      : 'COLOQUE_SEU_APP_ID_AQUI',
+              cookie     : true,
+              xfbml      : true,
+              version    : 'v18.0'
+            });
+        };
+
+        function facebookLogin() {
+            FB.login(function(response) {
+                if (response.authResponse) {
+                    FB.api('/me', {fields: 'name,email,picture'}, function(res) {
+                        localStorage.setItem('user_name', res.name);
+                        if(res.picture && res.picture.data) localStorage.setItem('user_avatar', res.picture.data.url);
+                        localStorage.setItem('user_email', res.email || '');
+                        localStorage.setItem('user_tag', 'Conectado via Facebook');
+                        
+                        const submitBtn = document.querySelector('.btn-primary');
+                        submitBtn.innerHTML = "Autenticado! ✔️";
+                        submitBtn.style.background = "#4CAF50";
+                        setTimeout(() => { window.location.href = "home.html"; }, 1000);
+                    });
+                } else {
+                    alert('Login do Facebook não concluído.');
+                }
+            }, {scope: 'public_profile,email'});
+        }
+    </script>
+</body>
+</html>

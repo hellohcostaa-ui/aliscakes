@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Cake's - Registro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="page-header">
+            <a href="index.html" class="back-btn">◀</a>
+        </div>
+
+        <!-- Graphic -->
+        <div class="hero-graphic-small" style="margin-top: -45px;">
+            <img src="cupcake.png" alt="Cupcake Ali Cakes" style="width: 150px; height: auto;">
+        </div>
+
+        <!-- Title -->
+        <div class="title-container" style="margin-top: 10px;">
+            <h1 class="logo-title" style="font-size: 1.8rem;">ALI CAKE'S</h1>
+            <p class="subtitle-pink" style="font-size: 1rem;" data-i18n="register_title">REGISTRO</p>
+        </div>
+
+        <!-- Form Box -->
+        <div class="form-container" style="padding: 0 20px;">
+            <div class="register-box">
+                <p class="register-box-title" data-i18n="fill_data">preencha com seus dados:</p>
+                <div class="alert" id="regAlert"></div>
+
+                <form id="registerForm" style="display: flex; flex-direction: column; gap: 10px;">
+                    <div class="input-group">
+                        <span class="input-icon">🤍</span>
+                        <input type="text" id="username" placeholder="Nome Completo" data-i18n="fullname_placeholder" required>
+                    </div>
+
+                    <div class="input-group">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="email" placeholder="Seu E-mail" data-i18n="email_placeholder" required>
+                    </div>
+
+                    <div class="input-group">
+                        <span class="input-icon">📞</span>
+                        <input type="text" id="phone" placeholder="WhatsApp" data-i18n="whatsapp_placeholder" required>
+                    </div>
+
+                    <div class="input-group">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="password" placeholder="Sua Senha" data-i18n="password_placeholder" required>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="social-group-register" style="flex-direction: column; align-items: center; justify-content: center; gap: 15px;">
+            <div style="text-align: center; width: 100%;">
+                <span style="font-size: 0.8rem; color: var(--text-main); font-weight: 700;" data-i18n="register_via">ou registre-se via:</span>
+                
+                <div style="display: flex; flex-direction: column; gap: 15px; align-items: center; margin-top: 15px;">
+                    <!-- Real Google API -->
+                    <div id="g_id_onload"
+                         data-client_id="COLOQUE_SEU_CLIENT_ID_AQUI.apps.googleusercontent.com"
+                         data-context="signup"
+                         data-ux_mode="popup"
+                         data-callback="handleGoogleLogin"
+                         data-auto_prompt="false">
+                    </div>
+                    <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="signup_with" data-size="large" data-logo_alignment="left"></div>
+                    
+                    <!-- Real Facebook API -->
+                    <button type="button" onclick="facebookLogin()" style="background: #1877f2; color: white; border: none; padding: 10px 20px; border-radius: 4px; font-weight: bold; width: 240px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
+                        <span style="font-size: 1.2rem; font-weight: bold; margin-bottom: 2px;">f</span> Registrar-se com Facebook
+                    </button>
+                </div>
+            </div>
+
+            <div class="login-options" style="margin-top: 5px;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <input type="checkbox" id="terms" required form="registerForm">
+                    <label for="terms" style="font-size: 0.8rem;" data-i18n="agree_terms">⭐ concordar com as <a href="politica.html" style="color: var(--text-main); text-decoration: underline; font-weight: bold;">políticas de privacidade</a>?</label>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" form="registerForm" class="btn btn-primary"
+            style="margin-top: 20px; width: 60%; max-width: 300px; align-self: center;" data-i18n="btn_register">REGISTRAR-SE</button>
+
+        <a href="login.html" class="small-link">Já possui uma conta? <strong>clique aqui</strong></a>
+
+        <div class="bottom-brand" style="bottom: 10px;">Ali Cake's®</div>
+    </div>
+    <script src="translations.js"></script>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const alertBox = document.getElementById('regAlert');
+
+            try {
+                const res = await fetch('http://localhost:3000/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, phone, password })
+                });
+
+                const data = await res.json();
+
+                alertBox.style.display = 'block';
+                if (!res.ok) {
+                    alertBox.className = 'alert';
+                    alertBox.textContent = data.error || 'Erro ao registrar';
+                } else {
+                    alertBox.className = 'alert success';
+                    alertBox.textContent = 'Registrado com sucesso!';
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                }
+            } catch (err) {
+                alertBox.style.display = 'block';
+                alertBox.className = 'alert';
+                alertBox.textContent = 'Erro de conexão. O servidor backend está rodando?';
+            }
+        });
+    </script>
+    <!-- Integrações Reais de Autenticação -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/pt_BR/sdk.js"></script>
+
+    <script>
+        // Lógica Real da API Google
+        function handleGoogleLogin(response) {
+            const payload = JSON.parse(atob(response.credential.split('.')[1]));
+            localStorage.setItem('user_name', payload.name);
+            localStorage.setItem('user_avatar', payload.picture);
+            localStorage.setItem('user_email', payload.email);
+            localStorage.setItem('user_tag', 'Conectado via Google');
+            
+            const submitBtn = document.querySelector('.btn-primary');
+            submitBtn.innerHTML = "Conta Criada! ✔️";
+            submitBtn.style.background = "#4CAF50";
+            setTimeout(() => { window.location.href = "home.html"; }, 1000);
+        }
+
+        // Lógica Real da API Facebook
+        window.fbAsyncInit = function() {
+            FB.init({
+              appId      : 'COLOQUE_SEU_APP_ID_AQUI',
+              cookie     : true,
+              xfbml      : true,
+              version    : 'v18.0'
+            });
+        };
+
+        function facebookLogin() {
+            FB.login(function(response) {
+                if (response.authResponse) {
+                    FB.api('/me', {fields: 'name,email,picture'}, function(res) {
+                        localStorage.setItem('user_name', res.name);
+                        if(res.picture && res.picture.data) localStorage.setItem('user_avatar', res.picture.data.url);
+                        localStorage.setItem('user_email', res.email || '');
+                        localStorage.setItem('user_tag', 'Conectado via Facebook');
+                        
+                        const submitBtn = document.querySelector('.btn-primary');
+                        submitBtn.innerHTML = "Conta Criada! ✔️";
+                        submitBtn.style.background = "#4CAF50";
+                        setTimeout(() => { window.location.href = "home.html"; }, 1000);
+                    });
+                } else {
+                    alert('Registro no Facebook cancelado.');
+                }
+            }, {scope: 'public_profile,email'});
+        }
+    </script>
+</body>
+</html>

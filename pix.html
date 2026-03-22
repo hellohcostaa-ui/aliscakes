@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Cake's - Pagamento Pix</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+    <style>
+        .pix-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            margin: 20px;
+            box-shadow: 0 10px 25px rgba(255, 120, 160, 0.1);
+            text-align: center;
+        }
+        .pix-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite ease-in-out;
+        }
+        .pix-title {
+            color: var(--text-main);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        .pix-subtitle {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        .code-box {
+            background: var(--input-bg);
+            border: 2px dashed #ccc;
+            padding: 15px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #444;
+            word-break: break-all;
+            margin-bottom: 20px;
+        }
+        .copy-btn {
+            background: var(--btn-gradient);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 120, 160, 0.3);
+            transition: all 0.2s;
+        }
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+        .timer {
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* Success State */
+        .success-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .check-icon {
+            font-size: 5rem;
+            color: #4CAF50;
+            margin-bottom: 15px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container dashboard-container" style="background-color: var(--device-bg); position: relative;">
+        <!-- Header -->
+        <div class="page-header" style="padding-bottom: 15px; background: var(--device-bg);">
+            <a href="javascript:history.back()" class="back-btn">◀</a>
+            <h2 style="color: var(--text-main); margin-left: 15px; font-size: 1.2rem;">Pix Copia e Cola</h2>
+        </div>
+
+        <div class="pix-container">
+            <div class="pix-icon">💠</div>
+            <h2 class="pix-title">Aguardando Pagamento</h2>
+            <p class="pix-subtitle">Copie o código abaixo e pague no aplicativo do seu banco. A aprovação é imediata!</p>
+            
+            <div class="code-box" id="pixCode">
+                00020126580014br.gov.bcb.pix0136123e4567-e89b-12d3...
+            </div>
+            
+            <button class="copy-btn" onclick="copyPix()">📋 COPIAR CÓDIGO</button>
+            
+            <div class="timer">Expirando em <span id="timeDisplay">05:00</span></div>
+        </div>
+
+        <!-- Success overlay -->
+        <div class="success-overlay" id="successOverlay">
+            <div class="check-icon">✅</div>
+            <h2 style="color: #333; font-size: 1.5rem; margin-bottom: 10px;">Pagamento Confirmado!</h2>
+            <p style="color: #666; font-size: 1rem; text-align: center; padding: 0 20px;">Seu pedido já foi enviado para a confeitaria e está sendo preparado com muito amor 💕</p>
+            
+            <div style="margin-top: 30px; color: var(--text-main); font-weight: bold; font-size: 0.9rem;" class="loader-text">
+                Redirecionando para seus pedidos... ⏳
+            </div>
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script>
+        // Generate random realistic looking PIX payload
+        function generatePix() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let str = '00020101021126580014br.gov.bcb.pix0136';
+            for(let i=0; i<36; i++) str += chars.charAt(Math.floor(Math.random() * chars.length));
+            str += '520400005303986540528.005802BR5915ALI CAKES LTDA6009SAO PAULO62070503***6304';
+            for(let i=0; i<4; i++) str += chars.charAt(Math.floor(Math.random() * chars.length)).toUpperCase();
+            return str;
+        }
+
+        const pixPayload = generatePix();
+        document.getElementById('pixCode').innerText = pixPayload;
+
+        function copyPix() {
+            navigator.clipboard.writeText(pixPayload);
+            const btn = document.querySelector('.copy-btn');
+            btn.innerHTML = "CÓDIGO COPIADO! ✔️";
+            btn.style.background = "#4CAF50";
+            setTimeout(() => {
+                btn.innerHTML = "📋 COPIAR CÓDIGO";
+                btn.style.background = "var(--btn-gradient)";
+            }, 2000);
+        }
+
+        // Simulate webhook payment confirmation after 6 seconds
+        setTimeout(() => {
+            document.getElementById('successOverlay').classList.add('active');
+            
+            // Redirect to Orders page after success
+            setTimeout(() => {
+                window.location.href = "pedidos.html";
+            }, 3500);
+            
+        }, 6000);
+
+        // Timer visual logic
+        let timeLeft = 300; // 5 minutes
+        setInterval(() => {
+            timeLeft--;
+            if(timeLeft < 0) timeLeft = 0;
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            document.getElementById('timeDisplay').innerText = `${m}:${s}`;
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Cake's - Perfil</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+    <style>
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .modal-buttons .btn {
+            width: 120px;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container dashboard-container" style="background-color: var(--device-bg);">
+        
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-avatar-wrap" id="userAvatarContainer">
+                <div class="profile-avatar">👤</div>
+            </div>
+            <div class="profile-info">
+                <h1 class="profile-name" id="userNameDisplay">Rory</h1>
+                <span class="profile-tag" id="userTagDisplay">adorador de doces :D</span>
+                <div class="profile-actions">
+                    <button class="logout-btn" id="btnDesconectar" data-i18n="logout">Desconectar</button>
+                    <button class="edit-profile-btn" id="btnAlterar">
+                        <img src="alterar.png" alt="Alterar">
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Options -->
+        <div class="profile-menu">
+            <a href="configuracoes.html" class="menu-item"><span data-i18n="settings">CONFIGURAÇÕES</span> <i>></i></a>
+            <a href="pagamento.html?modo=gerenciar" class="menu-item"><span data-i18n="payments">PAGAMENTOS</span> <i>></i></a>
+            <a href="#" class="menu-item"><span data-i18n="coupons">CUPONS ALI'S</span> <i>></i></a>
+            <a href="#" class="menu-item"><span data-i18n="notifications">NOTIFICAÇÕES</span> <i>></i></a>
+            <a href="pedidos.html" class="menu-item"><span data-i18n="orders">SEUS PEDIDOS</span> <i>></i></a>
+            
+            <hr class="menu-divider">
+            
+            <a href="#" class="menu-item"><span data-i18n="help">AJUDA</span> <i>></i></a>
+            <a href="#" class="menu-item"><span data-i18n="security">SEGURANÇA</span> <i>></i></a>
+            <a href="sobre.html" class="menu-item"><span data-i18n="about">SOBRE <span style="color: #ff8fa3">ALI CAKE'S</span></span> <i>></i></a>
+            <a href="politica.html" class="menu-item" style="color: #ff8fa3;"><span data-i18n="privacy">POLÍTICA DE PRIVACIDADE</span> <i>></i></a>
+        </div>
+
+        <!-- Bottom Navigation Pill -->
+        <div class="nav-pill">
+            <a href="home.html" class="nav-item"><img src="home.png" alt="Home"></a>
+            <a href="#" class="nav-item"><img src="peq.png" alt="Pesquisar"></a>
+            <a href="pedidos.html" class="nav-item"><img src="ped.png" alt="Pedidos"></a>
+            <a href="perfil.html" class="nav-item active"><img src="user.png" alt="Perfil"></a>
+        </div>
+
+        <!-- Logout Modal -->
+        <div id="logoutModal" class="cart-overlay">
+            <div class="cart-card" style="text-align: center;">
+                <h2 style="color: var(--text-main); margin-bottom: 10px; font-size: 1.5rem;" data-i18n="logout">Desconectar</h2>
+                <p style="color: #666; font-size: 0.95rem; font-weight: 600;">Tem certeza que deseja sair da sua conta, Rory?</p>
+                <div class="modal-buttons">
+                    <button class="btn btn-secondary" id="cancelLogout" style="background: white; color: var(--text-main); border: 2px solid var(--text-main);" data-i18n="cancel">Cancelar</button>
+                    <button class="btn btn-primary" id="confirmLogout" style="background: #ff8fa3; box-shadow: none;" data-i18n="exit">Sair</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Modal -->
+        <div id="editModal" class="cart-overlay">
+            <div class="cart-card">
+                <button class="close-cart" id="closeEdit">✖</button>
+                <h3 style="color: var(--text-main); margin-bottom: 20px; text-align: center; font-size: 1.4rem;" data-i18n="edit_profile">Alterar Perfil</h3>
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <span class="input-icon">📷</span>
+                    <input type="file" id="editPhoto" accept="image/*" style="padding-top: 10px; font-size: 0.85rem; border: none; outline: none; flex: 1;">
+                </div>
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="editName" placeholder="Nome" data-i18n="name_placeholder" value="Rory">
+                </div>
+                <div class="input-group" style="margin-bottom: 15px;">
+                    <span class="input-icon">🏷️</span>
+                    <input type="text" id="editTag" placeholder="Sua bio" data-i18n="bio_placeholder" value="adorador de doces :D">
+                </div>
+                <button class="checkout-btn" id="saveEdit" style="margin-top: 25px; padding: 12px; font-size: 1rem;" data-i18n="save_changes">SALVAR ALTERAÇÕES</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="translations.js"></script>
+    <script>
+        // Modals Logic
+        const logoutModal = document.getElementById('logoutModal');
+        const btnDesconectar = document.getElementById('btnDesconectar');
+        const cancelLogout = document.getElementById('cancelLogout');
+        const confirmLogout = document.getElementById('confirmLogout');
+
+        const editModal = document.getElementById('editModal');
+        const btnAlterar = document.getElementById('btnAlterar');
+        const closeEdit = document.getElementById('closeEdit');
+        const saveEdit = document.getElementById('saveEdit');
+
+        // Logout
+        btnDesconectar.addEventListener('click', () => {
+            logoutModal.classList.add('active');
+        });
+        cancelLogout.addEventListener('click', () => {
+            logoutModal.classList.remove('active');
+        });
+        confirmLogout.addEventListener('click', () => {
+            window.location.href = 'login.html'; // Traz de volta para o login simulando logout
+        });
+
+        // Edit
+        btnAlterar.addEventListener('click', () => {
+            editModal.classList.add('active');
+        });
+        closeEdit.addEventListener('click', () => {
+            editModal.classList.remove('active');
+        });
+
+        // Aplicando a alteração funcional do perfil
+        const userAvatarContainer = document.getElementById('userAvatarContainer');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        const userTagDisplay = document.getElementById('userTagDisplay');
+        const editPhoto = document.getElementById('editPhoto');
+        const editName = document.getElementById('editName');
+        const editTag = document.getElementById('editTag');
+
+        // Restore from LocalStorage as requested functionally
+        if (localStorage.getItem('user_name')) userNameDisplay.textContent = localStorage.getItem('user_name');
+        if (localStorage.getItem('user_tag')) userTagDisplay.textContent = localStorage.getItem('user_tag');
+        if (localStorage.getItem('user_avatar')) {
+            userAvatarContainer.innerHTML = `<img src="${localStorage.getItem('user_avatar')}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+        }
+
+        saveEdit.addEventListener('click', () => {
+            // Save Name and Tag
+            const newName = editName.value.trim();
+            const newTag = editTag.value.trim();
+            
+            if (newName) {
+                userNameDisplay.textContent = newName;
+                localStorage.setItem('user_name', newName); // Salva na memoria local
+            }
+            if (newTag) {
+                userTagDisplay.textContent = newTag;
+                localStorage.setItem('user_tag', newTag);
+            }
+
+            // Save Photo Seletor
+            const file = editPhoto.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Img = e.target.result;
+                    userAvatarContainer.innerHTML = `<img src="${base64Img}" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+                    localStorage.setItem('user_avatar', base64Img); // persist
+                }
+                reader.readAsDataURL(file);
+            }
+
+            editModal.classList.remove('active');
+        });
+    </script>
+</body>
+</html>

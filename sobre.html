@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Cake's - Sobre Nós</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 25px;
+            margin: 0 20px 30px;
+            box-shadow: 0 10px 25px rgba(255, 120, 160, 0.1);
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            overflow-y: auto;
+            flex: 1;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .about-container p { margin-bottom: 15px; }
+        .about-highlight { color: var(--text-main); font-weight: bold; }
+        .contact-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .contact-btn {
+            background: var(--btn-gradient);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: var(--btn-shadow);
+            transition: all 0.2s;
+        }
+        .contact-btn:active { transform: translateY(2px); box-shadow: none; }
+        
+        @media screen and (min-width: 768px) {
+            .about-container { max-width: 800px; margin: 0 auto 30px; padding: 40px; font-size: 1.1rem; }
+            .contact-options { flex-direction: row; justify-content: center; gap: 20px; }
+            .contact-btn { width: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" style="height: 100vh; overflow-y: auto;">
+        <!-- Header -->
+        <div class="page-header" style="padding-bottom: 10px; position: sticky; top: 0; background: var(--device-bg); z-index: 10; width: 100%; box-shadow: 0 4px 10px rgba(255, 120, 160, 0.05);">
+            <a href="javascript:history.back()" class="back-btn">◀</a>
+            <h2 style="color: var(--text-main); margin-left: 15px; font-size: 1.2rem;" data-i18n="our_story">Nossa História</h2>
+        </div>
+
+        <!-- Graphic -->
+        <div class="hero-graphic-small" style="margin-top: -10px; text-align: center;">
+            <img src="donut.png" alt="Donut Ali Cakes" style="width: 150px; height: auto;">
+        </div>
+
+        <!-- About Box -->
+        <div class="about-container">
+            <p><span class="about-highlight" data-i18n="about_highlight">Na Ali Cake’s, cada doce conta uma história… e cada história é feita com amor 💕🍰</span></p>
+            
+            <p data-i18n="about_p1">Somos mais do que uma empresa de vendas de doces — somos apaixonados por transformar momentos simples em memórias inesquecíveis. Aqui, cada receita é preparada com carinho, cada detalhe é pensado com cuidado e cada pedido é tratado como se fosse único, porque para nós, ele realmente é.</p>
+            
+            <p data-i18n="about_p2">Acreditamos que um docinho pode mudar o dia de alguém, trazer conforto, arrancar um sorriso e até aproximar pessoas. É por isso que colocamos tanto afeto em tudo o que fazemos — desde a escolha dos ingredientes até a entrega na sua porta.</p>
+            
+            <p data-i18n="about_p3">Seja para comemorar uma conquista, surpreender alguém especial ou simplesmente adoçar o seu dia, a Ali Cake’s está aqui, pronta para levar um pedacinho de felicidade até você 💖</p>
+            
+            <p style="font-weight: 700; color: var(--text-main); font-size: 1.1rem; margin-top: 25px;" data-i18n="about_p4">Ali Cake’s — onde o sabor encontra o amor, e cada mordida vira um momento especial ✨</p>
+            
+            <hr style="border: 0; border-top: 2px dashed var(--input-bg); margin: 30px 0;">
+            
+            <h2 style="color: var(--text-main); font-size: 1.2rem; margin-bottom: 15px;" data-i18n="contact_us">Fale com a gente!</h2>
+            <div class="contact-options">
+                <a href="#" class="contact-btn">📱 WhatsApp</a>
+                <a href="#" class="contact-btn">📸 Instagram</a>
+                <a href="mailto:contato@alicakes.com" class="contact-btn">✉️ E-mail</a>
+            </div>
+        </div>
+    </div>
+    <script src="translations.js"></script>
+</body>
+</html>

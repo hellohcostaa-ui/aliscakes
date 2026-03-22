@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Cake's - Seus Pedidos</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+    <style>
+        .order-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 0 20px 15px;
+            box-shadow: 0 5px 15px rgba(255, 120, 160, 0.08);
+            border-left: 5px solid #ffb3c6;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed var(--input-bg);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .order-id {
+            color: #888;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .order-date {
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+        .order-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .status-preparing { background: #fff3cd; color: #856404; }
+        .status-delivered { background: #d4edda; color: #155724; }
+        
+        .order-items {
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        .order-total {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--text-main);
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container dashboard-container" style="background-color: var(--device-bg);">
+        <!-- Header -->
+        <div class="page-header" style="padding-bottom: 15px; position: sticky; top: 0; background: var(--device-bg); z-index: 10;">
+            <a href="home.html" class="back-btn">◀</a>
+            <h2 style="color: var(--text-main); margin-left: 15px; font-size: 1.2rem;">Seus Pedidos</h2>
+        </div>
+
+        <div style="padding-top: 5px;">
+            <!-- Active Order -->
+            <div class="order-card" style="border-left-color: #ffc107;">
+                <div class="order-header">
+                    <span class="order-id">#ALI-8492</span>
+                    <span class="order-date">Hoje, 18:35</span>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <span class="order-status status-preparing">👨‍🍳 Em Preparação</span>
+                </div>
+                <div class="order-items">
+                    1x Bolo Red Velvet / Fatia<br>
+                    2x Sorvete Morango / 2 bolas<br>
+                    1x Café c/chocolate / médio
+                </div>
+                <div class="order-total">Total: R$ 28,00</div>
+            </div>
+
+            <!-- Past Order -->
+            <div class="order-card" style="border-left-color: #28a745;">
+                <div class="order-header">
+                    <span class="order-id">#ALI-7311</span>
+                    <span class="order-date">10 Mar, 14:20</span>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <span class="order-status status-delivered">✔️ Entregue</span>
+                </div>
+                <div class="order-items">
+                    1x Torta de Limão
+                </div>
+                <div class="order-total">Total: R$ 8,50</div>
+            </div>
+            
+            <div class="order-card" style="border-left-color: #28a745;">
+                <div class="order-header">
+                    <span class="order-id">#ALI-6502</span>
+                    <span class="order-date">02 Mar, 19:15</span>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <span class="order-status status-delivered">✔️ Entregue</span>
+                </div>
+                <div class="order-items">
+                    1x Sorvete Negresco<br>
+                    1x Sorvete na taça
+                </div>
+                <div class="order-total">Total: R$ 10,00</div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation Pill -->
+        <div class="nav-pill" style="position: fixed; bottom: 20px;">
+            <a href="home.html" class="nav-item"><img src="home.png" alt="Home"></a>
+            <a href="#" class="nav-item"><img src="peq.png" alt="Pesquisar"></a>
+            <a href="pedidos.html" class="nav-item active"><img src="ped.png" alt="Pedidos"></a>
+            <a href="perfil.html" class="nav-item"><img src="user.png" alt="Perfil"></a>
+        </div>
+    </div>
+    <script src="translations.js"></script>
+</body>
+</html>

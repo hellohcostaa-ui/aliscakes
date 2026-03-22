@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Cake's - Home</title>
+    <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+    <div class="app-container dashboard-container" style="background-color: var(--device-bg);">
+        <!-- Top bar -->
+        <div class="dash-header">
+            <img src="cake.png" alt="Logo" class="dash-logo">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Vai um docinho aí?" data-i18n="search_placeholder" autocomplete="off">
+                <!-- Dropdown Sugestivo -->
+                <div id="searchDropdown" class="search-dropdown"></div>
+            </div>
+            <div class="cart-btn">🛒</div>
+        </div>
+
+        <hr class="dash-divider">
+
+        <!-- Categories -->
+        <div class="categories-grid">
+            <div class="cat-card">
+                <img src="bolos.png" alt="Bolos">
+                <span data-i18n="cat_cakes">Bolos</span>
+            </div>
+            <div class="cat-card">
+                <img src="Sorvetes.png" alt="Sorvetes">
+                <span data-i18n="cat_icecreams">Sorvetes</span>
+            </div>
+            <div class="cat-card">
+                <img src="cafes.png" alt="Cafés">
+                <span data-i18n="cat_coffees">Cafés</span>
+            </div>
+            <div class="cat-card">
+                <img src="tortas.png" alt="Tortas">
+                <span data-i18n="cat_pies">Tortas</span>
+            </div>
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="promo-banner">
+            <img src="urso.png" alt="Urso">
+            <h2 data-i18n="promo_title">PROMOÇÕES</h2>
+        </div>
+
+        <hr class="dash-divider">
+
+        <!-- Horizontal Carousel (Story Circles) -->
+        <div class="carousel-container">
+            <button class="arrow-btn" id="scrollLeft">◀</button>
+            <div class="story-track" id="storyTrack">
+                <div class="circle">🍩</div>
+                <div class="circle">🍫</div>
+                <div class="circle">🍬</div>
+                <div class="circle">🍭</div>
+                <div class="circle">🥐</div>
+                <div class="circle">🍪</div>
+                <div class="circle">🧁</div>
+                <div class="circle">🍓</div>
+            </div>
+            <button class="arrow-btn" id="scrollRight">▶</button>
+        </div>
+
+        <!-- Bottom Navigation Pill -->
+        <div class="nav-pill">
+            <a href="home.html" class="nav-item active"><img src="home.png" alt="Home"></a>
+            <a href="#" class="nav-item"><img src="peq.png" alt="Pesquisar"></a>
+            <a href="pedidos.html" class="nav-item"><img src="ped.png" alt="Pedidos"></a>
+            <a href="perfil.html" class="nav-item"><img src="user.png" alt="Perfil"></a>
+        </div>
+
+        <!-- Cart Modal Overlay -->
+        <div id="cartModal" class="cart-overlay">
+            <div class="cart-card">
+                <button class="close-cart" id="closeCart">✖</button>
+                
+                <div class="cart-items">
+                    <div class="cart-item" data-price="6.00">
+                        <img src="cafes.png" alt="Café">
+                        <div class="cart-item-details" style="width: 100%;">
+                            <p class="item-name">Café c/chocolate / médio</p>
+                            <div class="item-bottom-row">
+                                <p class="item-price">R$ 6,00</p>
+                                <div class="item-controls">
+                                    <span class="qty-label">Qntd.</span>
+                                    <input type="number" class="qty-input" value="1" min="1" max="99">
+                                    <button class="remove-btn"><img src="lixeira.png" alt="Remover"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-item" data-price="10.00">
+                        <img src="bolos.png" alt="Bolo">
+                        <div class="cart-item-details" style="width: 100%;">
+                            <p class="item-name">Bolo Red Velvet / Fatia</p>
+                            <div class="item-bottom-row">
+                                <p class="item-price">R$ 10,00</p>
+                                <div class="item-controls">
+                                    <span class="qty-label">Qntd.</span>
+                                    <input type="number" class="qty-input" value="1" min="1" max="99">
+                                    <button class="remove-btn"><img src="lixeira.png" alt="Remover"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-item" data-price="4.00">
+                        <img src="Sorvetes.png" alt="Sorvete">
+                        <div class="cart-item-details" style="width: 100%;">
+                            <p class="item-name">Sorvete Negresco / 1 bola</p>
+                            <div class="item-bottom-row">
+                                <p class="item-price">R$ 4,00</p>
+                                <div class="item-controls">
+                                    <span class="qty-label">Qntd.</span>
+                                    <input type="number" class="qty-input" value="1" min="1" max="99">
+                                    <button class="remove-btn"><img src="lixeira.png" alt="Remover"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-item" data-price="8.00">
+                        <img src="Sorvetes.png" alt="Sorvete">
+                        <div class="cart-item-details" style="width: 100%;">
+                            <p class="item-name">Sorvete Morango / 2 bolas</p>
+                            <div class="item-bottom-row">
+                                <p class="item-price">R$ 8,00</p>
+                                <div class="item-controls">
+                                    <span class="qty-label">Qntd.</span>
+                                    <input type="number" class="qty-input" value="1" min="1" max="99">
+                                    <button class="remove-btn"><img src="lixeira.png" alt="Remover"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="checkout-btn">
+                    COMPRAR <span style="font-weight: 300; margin: 0 5px; color: #333;">|</span> R$28,00
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="translations.js"></script>
+
+    <script>
+        const cartBtn = document.querySelector('.cart-btn');
+        const cartModal = document.getElementById('cartModal');
+        const closeCart = document.getElementById('closeCart');
+
+        cartBtn.addEventListener('click', () => {
+            cartBtn.classList.add('bounce');
+            setTimeout(() => cartBtn.classList.remove('bounce'), 300);
+            
+            // Exibir Modal imediatamente
+            cartModal.classList.add('active');
+        });
+
+        closeCart.addEventListener('click', () => {
+            cartModal.classList.remove('active');
+        });
+
+        // Lógica Funcional do Carrinho
+        const cartItemsContainer = document.querySelector('.cart-items');
+        const checkoutBtn = document.querySelector('.checkout-btn');
+
+        function updateTotal() {
+            let total = 0;
+            const items = cartItemsContainer.querySelectorAll('.cart-item');
+            items.forEach(item => {
+                const price = parseFloat(item.dataset.price);
+                const qty = parseInt(item.querySelector('.qty-input').value) || 1;
+                total += price * qty;
+            });
+            
+            const formatted = total.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            const btnBuyStr = (window.appTranslations && window.appTranslations.cart_buy) || 'COMPRAR';
+            checkoutBtn.innerHTML = `${btnBuyStr} <span style="font-weight: 300; margin: 0 5px; color: #333;">|</span> R$ ${formatted}`;
+            
+            // Proceed to Payment handler
+            checkoutBtn.onclick = () => {
+                if (total > 0) window.location.href = 'pagamento.html';
+            };
+            
+            if (items.length === 0) {
+                const btnEmptyStr = (window.appTranslations && window.appTranslations.cart_empty) || 'CARRINHO VAZIO';
+                checkoutBtn.innerHTML = btnEmptyStr;
+                checkoutBtn.style.opacity = '0.5';
+                checkoutBtn.style.pointerEvents = 'none';
+            }
+        }
+
+        // Alterar quantidade
+        cartItemsContainer.addEventListener('input', (e) => {
+            if (e.target.classList.contains('qty-input')) {
+                if (e.target.value !== "" && e.target.value < 1) {
+                    e.target.value = 1;
+                }
+                updateTotal();
+            }
+        });
+
+        cartItemsContainer.addEventListener('change', (e) => {
+            if (e.target.classList.contains('qty-input')) {
+                if (e.target.value === "" || e.target.value < 1) {
+                    e.target.value = 1;
+                    updateTotal();
+                }
+            }
+        });
+
+        // Remover item (Lixeira)
+        cartItemsContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('.remove-btn');
+            if (btn) {
+                const item = btn.closest('.cart-item');
+                item.style.transition = 'all 0.3s ease';
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(-10px)';
+                setTimeout(() => {
+                    item.remove();
+                    updateTotal();
+                }, 300);
+            }
+        });
+
+        updateTotal(); // Cálculo inicial
+
+        // Lógica do Carrossel (Setas)
+        const track = document.getElementById('storyTrack');
+        document.getElementById('scrollLeft').addEventListener('click', () => {
+            if (track.scrollBy) { track.scrollBy({ left: -220, behavior: 'smooth' }); }
+            else { track.scrollLeft -= 220; }
+        });
+        document.getElementById('scrollRight').addEventListener('click', () => {
+            if (track.scrollBy) { track.scrollBy({ left: 220, behavior: 'smooth' }); }
+            else { track.scrollLeft += 220; }
+        });
+
+        // Lógica de Busca/Sugestão
+        const searchInput = document.getElementById('searchInput');
+        const searchDropdown = document.getElementById('searchDropdown');
+
+        const products = [
+            { id: 'prod_icecream_cup', price: 'R$ 6,00', img: 'Sorvetes.png', type: 'sorvete ice cream' },
+            { id: 'prod_icecream_negresco', price: 'R$ 4,00', img: 'Sorvetes.png', type: 'sorvete ice cream' },
+            { id: 'prod_cake_redvelvet', price: 'R$ 10,00', img: 'bolos.png', type: 'bolo cake pastel' },
+            { id: 'prod_cake_carrot', price: 'R$ 7,00', img: 'bolos.png', type: 'bolo cake pastel' },
+            { id: 'prod_coffee_choco', price: 'R$ 6,00', img: 'cafes.png', type: 'cafe coffee' },
+            { id: 'prod_pie_lemon', price: 'R$ 8,50', img: 'tortas.png', type: 'torta doce pie' }
+        ];
+
+        function renderSearchResults(query = '') {
+            searchDropdown.innerHTML = '';
+            
+            const translatedProducts = products.map(p => ({
+                ...p,
+                name: (window.appTranslations && window.appTranslations[p.id]) || p.id
+            }));
+
+            const filtered = translatedProducts.filter(p => 
+                p.name.toLowerCase().includes(query.trim().toLowerCase()) || 
+                p.type.toLowerCase().includes(query.trim().toLowerCase())
+            );
+            
+            if (filtered.length === 0) {
+                const notFoundStr = (window.appTranslations && window.appTranslations.no_sweets_found) || 'Nenhum docinho encontrado 😢';
+                searchDropdown.innerHTML = `<p style="text-align:center; padding: 15px; color: #a77c68; font-weight: bold;">${notFoundStr}</p>`;
+                return;
+            }
+
+            filtered.forEach(p => {
+                const item = document.createElement('div');
+                item.className = 'search-result-item';
+                item.innerHTML = `
+                    <img src="${p.img}" class="search-result-img" alt="${p.name}">
+                    <span class="search-result-name">${p.name}</span>
+                    <div class="search-result-divider"></div>
+                    <span class="search-result-price">${p.price}</span>
+                `;
+                item.addEventListener('click', () => {
+                    searchInput.value = p.name;
+                    searchDropdown.classList.remove('active');
+                });
+                searchDropdown.appendChild(item);
+            });
+        }
+
+        searchInput.addEventListener('focus', () => {
+            renderSearchResults(searchInput.value);
+            searchDropdown.classList.add('active');
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            renderSearchResults(e.target.value);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+                searchDropdown.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
